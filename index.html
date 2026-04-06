@@ -5,25 +5,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calculator</title>
     <script src="script.js" defer></script>
+    <link rel='stylesheet' href="style.css"> 
 </head>
 <body>
-    <output id ="display">0</output>
-    <button type="button" class="digit" value="0">0</button>
-    <button type="button" class="digit" value="1">1</button>
-    <button type="button" class="digit" value="2">2</button>
-    <button type="button" class="digit" value="3">3</button>
-    <button type="button" class="digit" value="4">4</button>
-    <button type="button" class="digit" value="5">5</button>
-    <button type="button" class="digit" value="6">6</button>
-    <button type="button" class="digit" value="7">7</button>
-    <button type="button" class="digit" value="8">8</button>
-    <button type="button" class="digit" value="9">9</button>
-    <button type="button" class="equal-operator" value="=">=</button>
-    <button type="button" class="operator" value="-">-</button>
-    <button type="button" class="operator" value="+">+</button>
-    <button type="button" class="operator" value="x">x</button>
-    <button type="button" class="operator" value="÷">÷</button>
-    <button type="button" class="clear" value="CLEAR">CLEAR</button>
-
+    <div class="calculator">
+ 
+        <output id ="display">0</output>
+        <div class="btn">
+            <div class="button-section1"> 
+                <button type="button" class="digit" value="7">7</button>
+                <button type="button" class="digit" value="8">8</button>
+                <button type="button" class="digit" value="9">9</button>
+                <button type="button" class="operator" value="÷">÷</button>
+                <button type="button" class="digit" value="4">4</button>
+                <button type="button" class="digit" value="5">5</button>
+                <button type="button" class="digit" value="6">6</button>
+                <button type="button" class="operator" value="x">x</button>
+                <button type="button" class="digit" value="1">1</button>
+                <button type="button" class="digit" value="2">2</button>
+                <button type="button" class="digit" value="3">3</button>
+                <button type="button" class="operator" value="-">-</button>
+                <button type="button" class="digit" value="0">0</button>
+                <button type="button" class="dot" value="dot">.</button>
+                <button type="button" class="clear" value="CLEAR">CLEAR</button>
+                <button type="button" class="operator" value="+">+</button>
+            </div>
+            <div class="button-section2">
+                <button type="button" class="equal-operator" value="=">=</button>
+            </div>
+        </div>
+    </div>
 </body>
 </html>

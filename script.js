@@ -54,6 +54,7 @@ const display = document.querySelector("#display");
 const equalOperator = document.querySelector(".equal-operator");
 const clearAll = document.querySelector(".clear");
 
+
 digits.forEach(digit =>{
     digit.addEventListener('click', (e)=>{
     if(operatorToApply === ''){
@@ -61,17 +62,7 @@ digits.forEach(digit =>{
     } else if (operatorToApply !== ''){
         secondNumber += e.target.value;
     }
-        
-
-
     display.textContent = displayScreen();
-    /*
-    if(display.textContent==='0'){
-        display.textContent = e.target.value;
-    } else {
-        display.textContent += e.target.value;
-    }
-    */
 })
 });
 
