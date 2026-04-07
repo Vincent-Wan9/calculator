@@ -38,14 +38,25 @@ let operatorToApply = '';
 let output = '';
 
 let displayScreen = function() {
-    if(operatorToApply === '') {
-         return `${parseInt(firstNumber)}`
-    }else if(output===''){
-         return `${parseInt(firstNumber)} ${operatorToApply} ${secondNumber}`
+    if(String(output).includes('Error') || String(firstNumber).includes('Error')){
+         clearAllInput();
+         return `Error`;
+    } else if(!operatorToApply) {
+         return `${firstNumber}`;
+    }else if(!output){
+         return `${firstNumber} ${operatorToApply} ${secondNumber}`;
     } else {
-         return `${parseInt(firstNumber)} ${operatorToApply} ${secondNumber} = ${output}`
+         return `${firstNumber} ${operatorToApply} ${secondNumber} = ${output}`;
     }
    
+}
+
+let clearAllInput = function(){
+    firstNumber = '';
+    secondNumber = '';
+    operatorToApply = '';
+    output = '';
+    display.textContent ='0';
 }
 
 const digits = document.querySelectorAll(".digit");
@@ -53,11 +64,11 @@ const operators = document.querySelectorAll(".operator");
 const display = document.querySelector("#display");
 const equalOperator = document.querySelector(".equal-operator");
 const clearAll = document.querySelector(".clear");
-
+const dot = document.querySelector(".dot");
 
 digits.forEach(digit =>{
     digit.addEventListener('click', (e)=>{
-    if(operatorToApply === ''){
+    if(!operatorToApply){
         firstNumber += e.target.value;
     } else if (operatorToApply !== ''){
         secondNumber += e.target.value;
@@ -68,37 +79,57 @@ digits.forEach(digit =>{
 
 operators.forEach(operator =>{
     operator.addEventListener('click', (e)=>{
-        operatorToApply = e.target.value;
+        if(!secondNumber){
+            operatorToApply = e.target.value;
+        } else {
+            let first = Number(firstNumber);
+            let second = Number(secondNumber);
+            firstNumber = operate(operatorToApply, first, second);
+            secondNumber = '';
+            operatorToApply = e.target.value;
+        }
+        
         display.textContent = displayScreen();
     })
 });
 
 equalOperator.addEventListener('click', ()=>{
-    let first = parseInt(firstNumber);
-    let second = parseInt(secondNumber);
+    if(!secondNumber && !firstNumber){
+        display.textContent = '0';
+    } else if (!secondNumber){
+        display.textContent = firstNumber;
+    } else {
+        let first = Number(firstNumber);
+        let second = Number(secondNumber);
 
-    output = operate(operatorToApply, first, second);
+        output = operate(operatorToApply, first, second);
 
-    display.textContent = displayScreen();
+        display.textContent = output;
 
-    firstNumber = '';
-    secondNumber = '';
-    operatorToApply = '';
-    output = '';
-}
-)
-
-
-clearAll.addEventListener('click', ()=>{
-    firstNumber = '';
-    secondNumber = '';
-    operatorToApply = '';
-    output = '';
-    display.textContent ='0';
+        firstNumber = '';
+        secondNumber = '';
+        operatorToApply = '';
+        output = '';
+    }
 })
 
 
+clearAll.addEventListener('click', clearAllInput)
 
+
+dot.addEventListener('click', (e)=>{
+    if(!operatorToApply){
+        if(!firstNumber.includes('.')){
+            firstNumber += '.';
+        }  
+        
+    } else if (operatorToApply){
+        if(!secondNumber.includes('.')){
+            secondNumber += '.';
+        } 
+    }
+    display.textContent = displayScreen();
+})
 
 
 
