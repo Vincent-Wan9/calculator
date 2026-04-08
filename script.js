@@ -1,135 +1,135 @@
+// =====================
+// STATE
+// =====================
+const state = {
+    first: '',
+    second: '',
+    operator: '',
+    result: null,
+};
 
-function add(a, b){
-    return a + b;
-}
+const display = document.querySelector('#display');
 
-function subtract(a, b){
-    return a -b;
-}
-
-function multiply(a,b){
-    return a * b;
-}
-
-function divide(a, b){
-    return b===0 ? 'Error: Div by 0' : a / b;
-}
-
-function operate(operator, num1, num2){
-    switch(operator){
-        case '+':
-            return add(num1, num2);
-        case '-':
-            return subtract(num1, num2);
-        case 'x':
-            return multiply(num1, num2);
-        case '÷':
-            return divide(num1, num2);;
-        default:
-            return 'invalid operator';
+// =====================
+// CORE LOGIC
+// =====================
+function operate(op, a, b) {
+    switch (op) {
+        case '+': return a + b;
+        case '-': return a - b;
+        case '*': return a * b;
+        case '/': return b === 0 ? 'Error' : a / b;
+        default: return null;
     }
 }
 
+// =====================
+// DISPLAY
+// =====================
+function updateDisplay() {
+    if (state.result === 'Error') {
+        display.value = 'Error';
+        resetState();
+        return;
+    }
 
-
-let firstNumber = '';
-let secondNumber = '';
-let operatorToApply = '';
-let output = '';
-
-let displayScreen = function() {
-    if(String(output).includes('Error') || String(firstNumber).includes('Error')){
-         clearAllInput();
-         return `Error`;
-    } else if(!operatorToApply) {
-         return `${firstNumber}`;
-    }else if(!output){
-         return `${firstNumber} ${operatorToApply} ${secondNumber}`;
+    if (!state.operator) {
+        display.value = state.first || '0';
+    } else if (!state.second) {
+        display.value = `${state.first} ${state.operator}`;
     } else {
-         return `${firstNumber} ${operatorToApply} ${secondNumber} = ${output}`;
+        display.value = `${state.first} ${state.operator} ${state.second}`;
     }
-   
 }
 
-let clearAllInput = function(){
-    firstNumber = '';
-    secondNumber = '';
-    operatorToApply = '';
-    output = '';
-    display.textContent ='0';
+// =====================
+// RESET
+// =====================
+function resetState() {
+    state.first = '';
+    state.second = '';
+    state.operator = '';
+    state.result = null;
 }
 
-const digits = document.querySelectorAll(".digit");
-const operators = document.querySelectorAll(".operator");
-const display = document.querySelector("#display");
-const equalOperator = document.querySelector(".equal-operator");
-const clearAll = document.querySelector(".clear");
-const dot = document.querySelector(".dot");
-
-digits.forEach(digit =>{
-    digit.addEventListener('click', (e)=>{
-    if(!operatorToApply){
-        firstNumber += e.target.value;
-    } else if (operatorToApply !== ''){
-        secondNumber += e.target.value;
+// =====================
+// HANDLERS
+// =====================
+function handleDigit(value) {
+    if (!state.operator) {
+        state.first += value;
+    } else {
+        state.second += value;
     }
-    display.textContent = displayScreen();
-})
-});
+    updateDisplay();
+}
 
-operators.forEach(operator =>{
-    operator.addEventListener('click', (e)=>{
-        if(!secondNumber){
-            operatorToApply = e.target.value;
-        } else {
-            let first = Number(firstNumber);
-            let second = Number(secondNumber);
-            firstNumber = operate(operatorToApply, first, second);
-            secondNumber = '';
-            operatorToApply = e.target.value;
+function handleOperator(value) {
+    if (!state.first) return;
+
+    if (state.second) {
+        handleEquals();
+    }
+
+    state.operator = value;
+    updateDisplay();
+}
+
+function handleDecimal() {
+    if (!state.operator) {
+        if (!state.first.includes('.')) {
+            state.first += '.';
         }
-        
-        display.textContent = displayScreen();
-    })
-});
-
-equalOperator.addEventListener('click', ()=>{
-    if(!secondNumber && !firstNumber){
-        display.textContent = '0';
-    } else if (!secondNumber){
-        display.textContent = firstNumber;
     } else {
-        let first = Number(firstNumber);
-        let second = Number(secondNumber);
-
-        output = operate(operatorToApply, first, second);
-
-        display.textContent = output;
-
-        firstNumber = '';
-        secondNumber = '';
-        operatorToApply = '';
-        output = '';
+        if (!state.second.includes('.')) {
+            state.second += '.';
+        }
     }
-})
+    updateDisplay();
+}
 
+function handleEquals() {
+    if (!state.first || !state.second) return;
 
-clearAll.addEventListener('click', clearAllInput)
+    const a = Number(state.first);
+    const b = Number(state.second);
 
+    const result = operate(state.operator, a, b);
 
-dot.addEventListener('click', (e)=>{
-    if(!operatorToApply){
-        if(!firstNumber.includes('.')){
-            firstNumber += '.';
-        }  
-        
-    } else if (operatorToApply){
-        if(!secondNumber.includes('.')){
-            secondNumber += '.';
-        } 
+    state.first = String(result);
+    state.second = '';
+    state.operator = '';
+    state.result = result;
+
+    updateDisplay();
+}
+
+// =====================
+// EVENT DELEGATION
+// =====================
+document.querySelector('.buttons').addEventListener('click', (e) => {
+    const btn = e.target;
+    if (!btn.dataset.type) return;
+
+    const type = btn.dataset.type;
+    const value = btn.dataset.value;
+
+    switch (type) {
+        case 'digit':
+            handleDigit(value);
+            break;
+        case 'operator':
+            handleOperator(value);
+            break;
+        case 'decimal':
+            handleDecimal();
+            break;
+        case 'equals':
+            handleEquals();
+            break;
+        case 'clear':
+            resetState();
+            updateDisplay();
+            break;
     }
-    display.textContent = displayScreen();
-})
-
-
-
+});
